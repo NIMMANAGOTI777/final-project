@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VidyaTrack - Marks Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .glass-sidebar {
+            backdrop-filter: blur(12px);
+            background-color: rgba(244, 252, 240, 0.8);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bdcaba;
+            border-radius: 10px;
+        }
+        .marks-input:focus {
+            outline: none;
+            box-shadow: inset 0 0 0 2px #006b2c;
+        }
+        .grade-a { color: #006b2c; font-weight: 700; }
+        .grade-b { color: #2b673f; font-weight: 700; }
+        .grade-c { color: #006e2f; font-weight: 700; }
+        .grade-f { color: #ba1a1a; font-weight: 700; }
+        
+        /* Sticky header elevation shadow */
+        .sticky-header-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2b322b",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#005320",
+                        "tertiary-fixed-dim": "#96d5a3",
+                        "on-secondary-fixed": "#002109",
+                        "surface": "#f4fcf0",
+                        "on-secondary-fixed-variant": "#005321",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#458156",
+                        "on-tertiary-fixed-variant": "#12512c",
+                        "inverse-primary": "#62df7d",
+                        "on-tertiary-container": "#f6fff4",
+                        "surface-container-highest": "#dde5d9",
+                        "surface-variant": "#dde5d9",
+                        "background": "#f4fcf0",
+                        "secondary-fixed": "#6bff8f",
+                        "primary-fixed-dim": "#62df7d",
+                        "surface-container-low": "#eff6ea",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#bdcaba",
+                        "secondary": "#006e2f",
+                        "surface-dim": "#d5dcd1",
+                        "on-surface": "#171d16",
+                        "on-primary-container": "#f7fff2",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#6bff8f",
+                        "surface-tint": "#006e2d",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#7ffc97",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#3e4a3d",
+                        "on-background": "#171d16",
+                        "tertiary-fixed": "#b1f2be",
+                        "on-secondary-container": "#007432",
+                        "on-secondary": "#ffffff",
+                        "outline": "#6e7b6c",
+                        "on-tertiary-fixed": "#00210d",
+                        "surface-container-high": "#e3eadf",
+                        "surface-container": "#e9f0e5",
+                        "on-primary-fixed": "#002109",
+                        "primary-container": "#00873a",
+                        "secondary-fixed-dim": "#4ae176",
+                        "tertiary": "#2b673f",
+                        "primary": "#006b2c",
+                        "surface-bright": "#f4fcf0",
+                        "inverse-on-surface": "#ecf3e7",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "lg": "24px",
+                        "base": "8px",
+                        "xxl": "48px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "sm": "8px",
+                        "container-padding": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-[280px] flex flex-col border-r border-outline-variant bg-surface glass-sidebar z-50">
+<div class="p-lg flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">VidyaTrack</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Teacher Portal</p>
+</div>
+</div>
+<nav class="flex-1 px-md space-y-1 overflow-y-auto custom-scrollbar mt-4">
+<a class="flex items-center gap-3 w-full text-on-surface-variant hover:bg-surface-container-high px-4 py-3 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 w-full text-on-surface-variant hover:bg-surface-container-high px-4 py-3 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Students</span>
+</a>
+<!-- Active State: Marks -->
+<a class="flex items-center gap-3 w-full border-l-4 border-primary bg-secondary-container text-on-secondary-container px-4 py-3 rounded-r-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">edit_square</span>
+<span class="font-label-md text-label-md">Marks</span>
+</a>
+<a class="flex items-center gap-3 w-full text-on-surface-variant hover:bg-surface-container-high px-4 py-3 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span class="font-label-md text-label-md">Results</span>
+</a>
+<a class="flex items-center gap-3 w-full text-on-surface-variant hover:bg-surface-container-high px-4 py-3 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+<a class="flex items-center gap-3 w-full text-on-surface-variant hover:bg-surface-container-high px-4 py-3 transition-colors rounded-lg mt-xxl" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="p-lg border-t border-outline-variant">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full border-2 border-primary-container" data-alt="A professional headshot of a middle-aged male teacher with a warm smile, wearing a professional blazer, set against a blurred academic background with clean lighting and high contrast, reflecting a modern educational brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCr8J1YbZTpsYPK7P-QpdJveg8DLWLieRd9ON9n4w1P90NpC4GF4zK8w_AXOv1rlzzxdMaSXtW1CrG9Ix_-lRSRZYrmxe5xiFuqD-9Cq_0WoBVPSjMxyO8Y9TlkKi248CXQ5yfuyQ4uxvxlbS6nI6KF7XAF04fX7OuzJYtQassHh-VD25-dlFMKvxHw163anxuQ_qq8-BbjEWF3prvlENwR4rHcyqex15ehBD6k42Y0k7E2xM5DfW9589PZ445n1-AK3qWCQPhLbbWn"/>
+<div>
+<p class="font-label-md text-label-md font-bold">Dr. Rajesh Kumar</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Senior Faculty</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[280px] min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] h-16 bg-surface/80 backdrop-blur-xl border-b border-outline-variant flex justify-between items-center px-lg z-40">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative max-w-md w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-body-sm focus:ring-2 focus:ring-primary" placeholder="Search student by name or roll number..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<button class="relative p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Term 1 Assessment</span>
+<span class="material-symbols-outlined text-primary">expand_more</span>
+</div>
+</div>
+</header>
+<div class="mt-16 p-xl">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-xl">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Marks Entry Portal</h2>
+<p class="text-on-surface-variant font-body-md mt-1">Manage and publish student marks for Class 10-A</p>
+</div>
+<div class="flex gap-4">
+<button class="flex items-center gap-2 px-lg py-3 border border-outline text-primary font-label-md rounded-xl hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">download</span>
+                        Export Template
+                    </button>
+<button class="flex items-center gap-2 px-xl py-3 bg-primary text-on-primary font-label-md rounded-xl shadow-lg shadow-primary/20 hover:bg-primary-container transition-all" id="publishBtn">
+<span class="material-symbols-outlined">publish</span>
+                        Save and Publish
+                    </button>
+</div>
+</div>
+<!-- Bulk Upload Zone -->
+<div class="mb-xl p-xl border-2 border-dashed border-outline-variant bg-surface-container-low rounded-xxl flex items-center justify-between group hover:border-primary transition-colors cursor-pointer">
+<div class="flex items-center gap-xl">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-size: 32px;">cloud_upload</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Bulk Marks Upload</h3>
+<p class="text-on-surface-variant font-body-sm">Drag and drop your Excel (.xlsx) file here or browse files</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-label-sm text-on-surface-variant italic">Max size: 10MB</span>
+<div class="px-lg py-2 bg-surface border border-outline-variant rounded-lg font-label-md">Browse</div>
+</div>
+</div>
+<!-- Spreadsheet Data Table -->
+<div class="bg-surface-container-lowest rounded-xxl shadow-sm border border-outline-variant overflow-hidden flex flex-col">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse min-w-[1200px]" id="marksTable">
+<thead class="bg-surface-container-high sticky top-0 z-30">
+<tr class="divide-x divide-outline-variant">
+<th class="p-md font-label-sm uppercase tracking-wider text-on-surface-variant sticky left-0 bg-surface-container-high z-40 w-20">Roll #</th>
+<th class="p-md font-label-sm uppercase tracking-wider text-on-surface-variant sticky left-20 bg-surface-container-high z-40 w-64">Student Name</th>
+<th class="p-md font-label-sm uppercase tracking-wider text-on-surface-variant text-center min-w-[100px]">Mathematics</th>
+<th class="p-md font-label-sm uppercase tracking-wider text-on-surface-variant text-center min-w-[100px]">Science</th>
+<th class="p-md font-label-sm uppercase tracking-wider text-on-surface-variant text-center min-w-[100px]">English</th>
+<th class="p-md font-label-sm uppercase tracking-wider text-on-surface-variant text-center min-w-[100px]">Social Sci.</th>
+<th class="p-md font-label-sm uppercase tracking-wider text-on-surface-variant text-center min-w-[100px]">Physics</th>
+<th class="p-md font-label-sm uppercase tracking-wider text-on-surface-variant text-center min-w-[120px] bg-secondary-container/20">Total (500)</th>
+<th class="p-md font-label-sm uppercase tracking-wider text-on-surface-variant text-center min-w-[100px] bg-secondary-container/20">Pct (%)</th>
+<th class="p-md font-label-sm uppercase tracking-wider text-on-surface-variant text-center min-w-[100px] bg-secondary-container/20">Grade</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Student Row 1 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="p-md font-label-md text-on-surface sticky left-0 bg-surface-container-lowest group-hover:bg-surface-container">1001</td>
+<td class="p-md sticky left-20 bg-surface-container-lowest group-hover:bg-surface-container">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center font-bold text-primary text-xs">AA</div>
+<span class="font-label-md">Aarav Agarwal</span>
+</div>
+</td>
+<td class="p-0 border-x border-outline-variant">
+<input class="marks-input w-full p-md text-center border-none bg-transparent" oninput="calculate(this)" type="number" value="85"/>
+</td>
+<td class="p-0 border-x border-outline-variant">
+<input class="marks-input w-full p-md text-center border-none bg-transparent" oninput="calculate(this)" type="number" value="78"/>
+</td>
+<td class="p-0 border-x border-outline-variant">
+<input class="marks-input w-full p-md text-center border-none bg-transparent" oninput="calculate(this)" type="number" value="92"/>
+</td>
+<td class="p-0 border-x border-outline-variant">
+<input class="marks-input w-full p-md text-center border-none bg-transparent" oninput="calculate(this)" type="number" value="88"/>
+</td>
+<td class="p-0 border-x border-outline-variant">
+<input class="marks-input w-full p-md text-center border-none bg-transparent" oninput="calculate(this)" type="number" value="95"/>
+</td>
+<td class="p-md text-center font-bold total-cell bg-secondary-container/5">438</td>
+<td class="p-md text-center font-medium pct-cell bg-secondary-container/5">87.6%</td>
+<td class="p-md text-center bg-secondary-container/5"><span class="grade-badge grade-a">A</span></td>
+</tr>
+<!-- Student Row 2 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="p-md font-label-md text-on-surface sticky left-0 bg-surface-container-lowest group-hover:bg-surface-container">1002</td>
+<td class="p-md sticky left-20 bg-surface-container-lowest group-hover:bg-surface-container">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center font-bold text-secondary text-xs">BM</div>
+<span class="font-label-md">Bhavna Mehta</span>
+</div>
+</td>
+<td class="p-0 border-x border-outline-variant">
+<input class="marks-input w-full p-md text-center border-none bg-transparent" oninput="calculate(this)" type="number" value="65"/>
+</td>
+<td class="p-0 border-x border-outline-variant">
+<input class="marks-input w-full p-md text-center border-none bg-transparent" oninput="calculate(this)" type="number" value="70"/>
+</td>
+<td class="p-0 border-x border-outline-variant">
+<input class="marks-input w-full p-md text-center border-none bg-transparent" oninput="calculate(this)" type="number" value="62"/>
+</td>
+<td class="p-0 border-x border-outline-variant">
+<input class="marks-input w-full p-md text-center border-none bg-transparent" oninput="calculate(this)" type="number" value="58"/>
+</td>
+<td class="p-0 border-x border-outline-variant">
+<input class="marks-input w-full p-md text-center border-none bg-transparent" oninput="calculate(this)" type="number" value="66"/>
+</td>
+<td class="p-md text-center font-bold total-cell bg-secondary-container/5">321</td>
+<td class="p-md text-center font-medium pct-cell bg-secondary-container/5">64.2%</td>
+<td class="p-md text-center bg-secondary-container/5"><span class="grade-badge grade-b">B</span></td>
+</tr>
+<!-- Student Row 3 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="p-md font-label-md text-on-surface sticky left-0 bg-surface-container-lowest group-hover:bg-surface-container">1003</td>
+<td class="p-md sticky left-20 bg-surface-container-lowest group-hover:bg-surface-container">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary/10 flex items-center justify-center font-bold text-tertiary text-xs">CD</div>
+<span class="font-label-md">Chetan Deshmukh</span>
+</div>
+</td>
+<td class="p-0 border-x border-outline-variant">
+<input class="marks-input w-full p-md text-center border-none bg-transparent" oninput="calculate(this)" type="number" value="45"/>
+</td>
+<td class="p-0 border-x border-outline-variant">
+<input class="marks-input w-full p-md text-center border-none bg-transparent" oninput="calculate(this)" type="number" value="42"/>
+</td>
+<td class="p-0 border-x border-outline-variant">
+<input class="marks-input w-full p-md text-center border-none bg-transparent" oninput="calculate(this)" type="number" value="38"/>
+</td>
+<td class="p-0 border-x border-outline-variant">
+<input class="marks-input w-full p-md text-center border-none bg-transparent" oninput="calculate(this)" type="number" value="40"/>
+</td>
+<td class="p-0 border-x border-outline-variant">
+<input class="marks-input w-full p-md text-center border-none bg-transparent" oninput="calculate(this)" type="number" value="35"/>
+</td>
+<td class="p-md text-center font-bold total-cell bg-secondary-container/5">200</td>
+<td class="p-md text-center font-medium pct-cell bg-secondary-container/5">40.0%</td>
+<td class="p-md text-center bg-secondary-container/5"><span class="grade-badge grade-c">C</span></td>
+</tr>
+<!-- Student Row 4 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="p-md font-label-md text-on-surface sticky left-0 bg-surface-container-lowest group-hover:bg-surface-container">1004</td>
+<td class="p-md sticky left-20 bg-surface-container-lowest group-hover:bg-surface-container">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-error/10 flex items-center justify-center font-bold text-error text-xs">DP</div>
+<span class="font-label-md">Divya Patel</span>
+</div>
+</td>
+<td class="p-0 border-x border-outline-variant">
+<input class="marks-input w-full p-md text-center border-none bg-transparent" oninput="calculate(this)" type="number" value="30"/>
+</td>
+<td class="p-0 border-x border-outline-variant">
+<input class="marks-input w-full p-md text-center border-none bg-transparent" oninput="calculate(this)" type="number" value="28"/>
+</td>
+<td class="p-0 border-x border-outline-variant">
+<input class="marks-input w-full p-md text-center border-none bg-transparent" oninput="calculate(this)" type="number" value="25"/>
+</td>
+<td class="p-0 border-x border-outline-variant">
+<input class="marks-input w-full p-md text-center border-none bg-transparent" oninput="calculate(this)" type="number" value="32"/>
+</td>
+<td class="p-0 border-x border-outline-variant">
+<input class="marks-input w-full p-md text-center border-none bg-transparent" oninput="calculate(this)" type="number" value="22"/>
+</td>
+<td class="p-md text-center font-bold total-cell bg-secondary-container/5">137</td>
+<td class="p-md text-center font-medium pct-cell bg-secondary-container/5">27.4%</td>
+<td class="p-md text-center bg-secondary-container/5"><span class="grade-badge grade-f">F</span></td>
+</tr>
+</tbody>
+<tfoot class="bg-surface-container-low font-bold">
+<tr class="divide-x divide-outline-variant">
+<td class="p-md text-right" colspan="2">Class Average:</td>
+<td class="p-md text-center">56.25</td>
+<td class="p-md text-center">54.50</td>
+<td class="p-md text-center">54.25</td>
+<td class="p-md text-center">54.50</td>
+<td class="p-md text-center">54.50</td>
+<td class="p-md bg-secondary-container/10" colspan="3"></td>
+</tr>
+</tfoot>
+</table>
+</div>
+<div class="p-md flex items-center justify-between border-t border-outline-variant bg-surface">
+<p class="font-label-sm text-on-surface-variant">Showing 4 of 48 Students</p>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="px-3 py-1 bg-primary text-on-primary rounded-lg font-label-md">1</button>
+<button class="px-3 py-1 hover:bg-surface-container rounded-lg font-label-md">2</button>
+<button class="px-3 py-1 hover:bg-surface-container rounded-lg font-label-md">3</button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Summary Cards (Asymmetric Layout) -->
+<div class="mt-xl grid grid-cols-12 gap-lg">
+<div class="col-span-8 bg-surface-container-lowest p-xl rounded-xxl border border-outline-variant shadow-sm flex flex-col gap-md">
+<h4 class="font-headline-sm text-headline-sm">Performance Analysis</h4>
+<div class="h-48 w-full bg-surface-container rounded-xl relative overflow-hidden flex items-end px-md gap-4">
+<!-- Simple Pure CSS Bar Chart -->
+<div class="flex-1 bg-primary/40 h-[80%] rounded-t-lg relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-inverse-surface text-on-tertiary px-2 py-1 rounded text-xs">85%</div>
+</div>
+<div class="flex-1 bg-primary/60 h-[70%] rounded-t-lg relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-inverse-surface text-on-tertiary px-2 py-1 rounded text-xs">70%</div>
+</div>
+<div class="flex-1 bg-primary/40 h-[92%] rounded-t-lg relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-inverse-surface text-on-tertiary px-2 py-1 rounded text-xs">92%</div>
+</div>
+<div class="flex-1 bg-primary/30 h-[88%] rounded-t-lg relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-inverse-surface text-on-tertiary px-2 py-1 rounded text-xs">88%</div>
+</div>
+<div class="flex-1 bg-primary h-[95%] rounded-t-lg relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-inverse-surface text-on-tertiary px-2 py-1 rounded text-xs">95%</div>
+</div>
+</div>
+<div class="flex justify-between text-label-sm text-on-surface-variant px-2">
+<span>Math</span>
+<span>Science</span>
+<span>English</span>
+<span>Soc Sci</span>
+<span>Physics</span>
+</div>
+</div>
+<div class="col-span-4 flex flex-col gap-lg">
+<div class="flex-1 bg-primary text-on-primary p-xl rounded-xxl shadow-lg relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="font-label-md uppercase tracking-widest opacity-80">Class Pass Rate</h4>
+<div class="text-[56px] font-bold mt-2">94.2%</div>
+<p class="font-body-sm mt-4">+2.1% from previous term</p>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-[120px] opacity-10">trending_up</span>
+</div>
+<div class="flex-1 bg-surface-container-highest p-xl rounded-xxl border border-outline-variant shadow-sm flex flex-col justify-center">
+<h4 class="font-label-md text-on-surface-variant uppercase tracking-widest">Grading Status</h4>
+<div class="flex items-center gap-4 mt-4">
+<div class="flex-1 h-3 bg-outline-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 75%;"></div>
+</div>
+<span class="font-bold text-headline-sm">75%</span>
+</div>
+<p class="font-body-sm text-on-surface-variant mt-2">36 of 48 Students graded</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        function calculate(input) {
+            const row = input.closest('tr');
+            const inputs = row.querySelectorAll('.marks-input');
+            let total = 0;
+            
+            inputs.forEach(inp => {
+                let val = parseFloat(inp.value) || 0;
+                // Cap value at 100
+                if (val > 100) {
+                    val = 100;
+                    inp.value = 100;
+                }
+                total += val;
+            });
+
+            const maxMarks = inputs.length * 100;
+            const percentage = (total / maxMarks) * 100;
+            
+            row.querySelector('.total-cell').textContent = total;
+            row.querySelector('.pct-cell').textContent = percentage.toFixed(1) + '%';
+            
+            const gradeBadge = row.querySelector('.grade-badge');
+            let grade = 'F';
+            let gradeClass = 'grade-f';
+
+            if (percentage >= 80) {
+                grade = 'A';
+                gradeClass = 'grade-a';
+            } else if (percentage >= 60) {
+                grade = 'B';
+                gradeClass = 'grade-b';
+            } else if (percentage >= 40) {
+                grade = 'C';
+                gradeClass = 'grade-c';
+            }
+
+            gradeBadge.textContent = grade;
+            gradeBadge.className = 'grade-badge ' + gradeClass;
+            
+            // Trigger animation
+            gradeBadge.classList.add('scale-110');
+            setTimeout(() => gradeBadge.classList.remove('scale-110'), 200);
+        }
+
+        document.getElementById('publishBtn').addEventListener('click', function() {
+            const btn = this;
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Publishing...';
+            btn.classList.add('opacity-80');
+            
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Published Successfully';
+                btn.classList.remove('bg-primary');
+                btn.classList.add('bg-secondary');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalContent;
+                    btn.classList.remove('bg-secondary');
+                    btn.classList.add('bg-primary');
+                    btn.classList.remove('opacity-80');
+                }, 2000);
+            }, 1500);
+        });
+
+        // Spreadsheet style focus handling
+        document.querySelectorAll('.marks-input').forEach(input => {
+            input.addEventListener('keydown', (e) => {
+                const cell = input.parentElement;
+                const row = cell.parentElement;
+                const cellIndex = Array.from(row.cells).indexOf(cell);
+                
+                if (e.key === 'ArrowDown') {
+                    const nextRow = row.nextElementSibling;
+                    if (nextRow) nextRow.cells[cellIndex].querySelector('input')?.focus();
+                }
+                if (e.key === 'ArrowUp') {
+                    const prevRow = row.previousElementSibling;
+                    if (prevRow) prevRow.cells[cellIndex].querySelector('input')?.focus();
+                }
+            });
+        });
+    </script>
+</body></html>

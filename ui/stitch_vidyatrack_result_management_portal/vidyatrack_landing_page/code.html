@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VidyaTrack | Smart Academic Progress Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 20px rgba(17, 24, 39, 0.05);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, #6bff8f22, transparent),
+                        linear-gradient(135deg, #f4fcf0 0%, #dcfce7 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<!-- Placeholder for Theme Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#2b322b",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#005320",
+                    "tertiary-fixed-dim": "#96d5a3",
+                    "on-secondary-fixed": "#002109",
+                    "surface": "#f4fcf0",
+                    "on-secondary-fixed-variant": "#005321",
+                    "error": "#ba1a1a",
+                    "tertiary-container": "#458156",
+                    "on-tertiary-fixed-variant": "#12512c",
+                    "inverse-primary": "#62df7d",
+                    "on-tertiary-container": "#f6fff4",
+                    "surface-container-highest": "#dde5d9",
+                    "surface-variant": "#dde5d9",
+                    "background": "#f4fcf0",
+                    "secondary-fixed": "#6bff8f",
+                    "primary-fixed-dim": "#62df7d",
+                    "surface-container-low": "#eff6ea",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#bdcaba",
+                    "secondary": "#006e2f",
+                    "surface-dim": "#d5dcd1",
+                    "on-surface": "#171d16",
+                    "on-primary-container": "#f7fff2",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#6bff8f",
+                    "surface-tint": "#006e2d",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#7ffc97",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#3e4a3d",
+                    "on-background": "#171d16",
+                    "tertiary-fixed": "#b1f2be",
+                    "on-secondary-container": "#007432",
+                    "on-secondary": "#ffffff",
+                    "outline": "#6e7b6c",
+                    "on-tertiary-fixed": "#00210d",
+                    "surface-container-high": "#e3eadf",
+                    "surface-container": "#e9f0e5",
+                    "on-primary-fixed": "#002109",
+                    "primary-container": "#00873a",
+                    "secondary-fixed-dim": "#4ae176",
+                    "tertiary": "#2b673f",
+                    "primary": "#006b2c",
+                    "surface-bright": "#f4fcf0",
+                    "inverse-on-surface": "#ecf3e7",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "lg": "24px",
+                    "base": "8px",
+                    "xxl": "48px",
+                    "xl": "32px",
+                    "xs": "4px",
+                    "gutter": "24px",
+                    "sm": "8px",
+                    "container-padding": "32px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- Top Navigation -->
+<nav class="fixed top-0 left-0 right-0 h-16 z-50 flex justify-between items-center px-lg bg-surface/80 backdrop-blur-xl border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">school</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary tracking-tight">VidyaTrack</span>
+</div>
+<div class="hidden md:flex items-center gap-xl">
+<a class="text-on-surface-variant hover:text-primary font-label-md transition-colors" href="#">Features</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md transition-colors" href="#">Solutions</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md transition-colors" href="#">Contact</a>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-xl font-label-md hover:bg-primary-container transition-all">Teacher Login</button>
+</div>
+<button class="md:hidden material-symbols-outlined text-on-surface">menu</button>
+</nav>
+<!-- Hero Section -->
+<header class="relative pt-32 pb-24 px-container-padding hero-gradient overflow-hidden">
+<div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-xl items-center relative z-10">
+<div class="space-y-lg">
+<div class="inline-flex items-center gap-2 bg-secondary-container/30 px-4 py-1.5 rounded-full border border-secondary/20">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-secondary font-label-sm uppercase tracking-widest">Advanced ERP Solution</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg md:text-5xl md:leading-[1.1] text-on-surface">
+                    Smart Academic <br/><span class="text-primary">Progress Portal</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+                    Empowering teachers with streamlined result management and real-time academic insights to foster student growth.
+                </p>
+<div class="flex flex-wrap gap-md pt-4">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-xl font-headline-sm hover:shadow-lg transition-all flex items-center gap-2">
+                        Teacher Login
+                        <span class="material-symbols-outlined">login</span>
+</button>
+<button class="border-2 border-primary text-primary px-8 py-4 rounded-xl font-headline-sm hover:bg-primary-container/10 transition-all">
+                        View Results
+                    </button>
+</div>
+</div>
+<div class="relative mt-12 md:mt-0">
+<div class="relative rounded-xxl overflow-hidden shadow-2xl transform rotate-1 hover:rotate-0 transition-transform duration-500">
+<img class="w-full aspect-[4/3] object-cover" data-alt="A professional young Indian female teacher in a modern, sunlit classroom showing a digital tablet to a curious high school student. The lighting is warm and natural, casting soft shadows. The overall aesthetic is clean, academic, and technologically integrated with a professional green and white color palette reflecting growth and education." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxSCHRlN5qpRmUAj0M8UgLSJxFHNBrXgOm5yY7nNOt9NnOPybufEcpXFZWz9XfvyDj1moFQMw68ApJMpk8CjaZOnYk1oZ8iz5IijvXTaLRbVDYO2D60I6F_GS7wPerwKgVUdmFnK1TSj0DuF-44B2FCNkviqdIToHC5l2UxFqvt3mHW3kWKDjTaB2p03baL9TpREO6NH9rW-Ft6LITl-JjfigHoKV7H8iBD7cn6V6Wz876BOsHZgLVcu2C5c6_ZGkySA1IL0ajZRZO"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+</div>
+<!-- Floating Glass Card -->
+<div class="glass-card absolute -bottom-8 -left-8 p-md rounded-xl max-w-[200px] hidden lg:block animate-bounce-slow">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<span class="font-label-md text-on-surface">Live Analytics</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-3/4"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Background Decoration -->
+<div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 bg-primary-fixed opacity-20 blur-[100px] rounded-full"></div>
+</header>
+<!-- Stats Bento Grid -->
+<section class="py-24 px-container-padding bg-surface">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md md:gap-lg">
+<div class="glass-card p-xl rounded-xxl text-center hover:-translate-y-2 transition-transform cursor-default">
+<h3 class="font-headline-lg text-display-lg text-primary mb-2">10k+</h3>
+<p class="font-label-md text-on-surface-variant">Active Students</p>
+</div>
+<div class="bg-secondary-container/20 border border-secondary/10 p-xl rounded-xxl text-center hover:-translate-y-2 transition-transform cursor-default">
+<h3 class="font-headline-lg text-display-lg text-secondary mb-2">500+</h3>
+<p class="font-label-md text-on-surface-variant">Partner Schools</p>
+</div>
+<div class="glass-card p-xl rounded-xxl text-center hover:-translate-y-2 transition-transform cursor-default">
+<h3 class="font-headline-lg text-display-lg text-primary mb-2">98%</h3>
+<p class="font-label-md text-on-surface-variant">Accuracy Rate</p>
+</div>
+<div class="bg-tertiary-container/10 border border-tertiary/10 p-xl rounded-xxl text-center hover:-translate-y-2 transition-transform cursor-default">
+<h3 class="font-headline-lg text-display-lg text-tertiary mb-2">24/7</h3>
+<p class="font-label-md text-on-surface-variant">Support Access</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Section -->
+<section class="py-24 px-container-padding bg-surface-container-low">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16 space-y-md">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Powerful Tools for Educators</h2>
+<p class="font-body-md text-on-surface-variant max-w-2xl mx-auto">Everything you need to manage academic records, visualize student progress, and generate secure reports in one centralized dashboard.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-xl">
+<!-- Feature 1 -->
+<div class="glass-card p-xl rounded-xxl flex flex-col items-start gap-md group hover:bg-white transition-colors duration-300">
+<div class="w-14 h-14 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">analytics</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Advanced Analytics</h4>
+<p class="font-body-md text-on-surface-variant">Visualize classroom performance with heatmaps, trend lines, and individual growth trajectories to identify students needing support.</p>
+</div>
+<!-- Feature 2 -->
+<div class="glass-card p-xl rounded-xxl flex flex-col items-start gap-md group hover:bg-white transition-colors duration-300">
+<div class="w-14 h-14 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">upload_file</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Easy Uploads</h4>
+<p class="font-body-md text-on-surface-variant">Batch upload student marks using our intelligent Excel integration or direct API sync from existing school databases.</p>
+</div>
+<!-- Feature 3 -->
+<div class="glass-card p-xl rounded-xxl flex flex-col items-start gap-md group hover:bg-white transition-colors duration-300">
+<div class="w-14 h-14 rounded-xl bg-tertiary-container flex items-center justify-center text-on-tertiary-container group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">security</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Secure Reports</h4>
+<p class="font-body-md text-on-surface-variant">Generate tamper-proof PDF report cards with encrypted digital signatures, ready for instant parent distribution.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Visual Divider Animation -->
+<div class="h-64 w-full relative overflow-hidden bg-surface">
+
+</div>
+<!-- Call to Action -->
+<section class="py-24 px-container-padding bg-primary text-on-primary relative overflow-hidden">
+<div class="max-w-4xl mx-auto text-center space-y-lg relative z-10">
+<h2 class="font-headline-lg text-headline-lg md:text-5xl">Ready to Transform Your School?</h2>
+<p class="font-body-lg text-body-lg opacity-90">Join thousands of educators who are already using VidyaTrack to make data-driven decisions and save hours of administrative work every week.</p>
+<div class="flex flex-col sm:flex-row justify-center gap-md pt-4">
+<button class="bg-on-primary text-primary px-xl py-4 rounded-xl font-headline-sm hover:bg-primary-fixed transition-all">Schedule a Demo</button>
+<button class="border border-on-primary px-xl py-4 rounded-xl font-headline-sm hover:bg-white/10 transition-all">Download Brochure</button>
+</div>
+</div>
+<!-- Decorative shapes -->
+<div class="absolute -bottom-24 -left-24 w-64 h-64 bg-secondary rounded-full opacity-30 blur-3xl"></div>
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-tertiary rounded-full opacity-30 blur-3xl"></div>
+</section>
+<!-- Footer -->
+<footer class="bg-inverse-surface text-on-primary-container pt-24 pb-12 px-container-padding">
+<div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-xl mb-16">
+<div class="col-span-1 md:col-span-2 space-y-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed text-3xl">school</span>
+<span class="font-headline-sm text-headline-sm font-bold text-white tracking-tight">VidyaTrack</span>
+</div>
+<p class="text-outline-variant max-w-sm">
+                    The next-generation Educational ERP dedicated to empowering teachers and enhancing student performance through intelligent data visualization.
+                </p>
+<div class="flex gap-md">
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-outline-variant hover:text-primary-fixed hover:border-primary-fixed transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-outline-variant hover:text-primary-fixed hover:border-primary-fixed transition-colors" href="#"><span class="material-symbols-outlined">groups</span></a>
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-outline-variant hover:text-primary-fixed hover:border-primary-fixed transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+</div>
+</div>
+<div class="space-y-lg">
+<h5 class="text-white font-headline-sm">Product</h5>
+<ul class="space-y-md text-outline-variant">
+<li><a class="hover:text-primary-fixed transition-colors" href="#">Analytics Dashboard</a></li>
+<li><a class="hover:text-primary-fixed transition-colors" href="#">Result Management</a></li>
+<li><a class="hover:text-primary-fixed transition-colors" href="#">Mobile Portal</a></li>
+<li><a class="hover:text-primary-fixed transition-colors" href="#">Security Features</a></li>
+</ul>
+</div>
+<div class="space-y-lg">
+<h5 class="text-white font-headline-sm">Support</h5>
+<ul class="space-y-md text-outline-variant">
+<li><a class="hover:text-primary-fixed transition-colors" href="#">Documentation</a></li>
+<li><a class="hover:text-primary-fixed transition-colors" href="#">API Reference</a></li>
+<li><a class="hover:text-primary-fixed transition-colors" href="#">Help Center</a></li>
+<li><a class="hover:text-primary-fixed transition-colors" href="#">Privacy Policy</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto pt-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-md">
+<p class="text-outline-variant font-label-sm">© 2024 VidyaTrack Solutions. All rights reserved.</p>
+<div class="flex gap-lg">
+<a class="text-outline-variant hover:text-white font-label-sm" href="#">Terms of Service</a>
+<a class="text-outline-variant hover:text-white font-label-sm" href="#">Cookie Policy</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions and parallax-ish effects
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.glass-card');
+            const x = e.clientX / window.innerWidth - 0.5;
+            const y = e.clientY / window.innerHeight - 0.5;
+            
+            cards.forEach(card => {
+                const speed = 10;
+                card.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+
+        // Simple animation for the floating cards
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes bounce-slow {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-15px); }
+            }
+            .animate-bounce-slow {
+                animation: bounce-slow 4s ease-in-out infinite;
+            }
+        `;
+        document.head.append(style);
+    </script>
+</body></html>

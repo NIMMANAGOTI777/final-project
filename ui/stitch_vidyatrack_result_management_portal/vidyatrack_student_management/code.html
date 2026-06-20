@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VidyaTrack - Student Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#2b322b",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#005320",
+                    "tertiary-fixed-dim": "#96d5a3",
+                    "on-secondary-fixed": "#002109",
+                    "surface": "#f4fcf0",
+                    "on-secondary-fixed-variant": "#005321",
+                    "error": "#ba1a1a",
+                    "tertiary-container": "#458156",
+                    "on-tertiary-fixed-variant": "#12512c",
+                    "inverse-primary": "#62df7d",
+                    "on-tertiary-container": "#f6fff4",
+                    "surface-container-highest": "#dde5d9",
+                    "surface-variant": "#dde5d9",
+                    "background": "#f4fcf0",
+                    "secondary-fixed": "#6bff8f",
+                    "primary-fixed-dim": "#62df7d",
+                    "surface-container-low": "#eff6ea",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#bdcaba",
+                    "secondary": "#006e2f",
+                    "surface-dim": "#d5dcd1",
+                    "on-surface": "#171d16",
+                    "on-primary-container": "#f7fff2",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#6bff8f",
+                    "surface-tint": "#006e2d",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#7ffc97",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#3e4a3d",
+                    "on-background": "#171d16",
+                    "tertiary-fixed": "#b1f2be",
+                    "on-secondary-container": "#007432",
+                    "on-secondary": "#ffffff",
+                    "outline": "#6e7b6c",
+                    "on-tertiary-fixed": "#00210d",
+                    "surface-container-high": "#e3eadf",
+                    "surface-container": "#e9f0e5",
+                    "on-primary-fixed": "#002109",
+                    "primary-container": "#00873a",
+                    "secondary-fixed-dim": "#4ae176",
+                    "tertiary": "#2b673f",
+                    "primary": "#006b2c",
+                    "surface-bright": "#f4fcf0",
+                    "inverse-on-surface": "#ecf3e7",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "lg": "24px",
+                    "base": "8px",
+                    "xxl": "48px",
+                    "xl": "32px",
+                    "xs": "4px",
+                    "gutter": "24px",
+                    "sm": "8px",
+                    "container-padding": "32px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "body-sm": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f4fcf0; }
+        .glass-nav { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .table-shadow { box-shadow: 0px 4px 20px rgba(17, 24, 39, 0.05); }
+        .sidebar-active { border-left: 4px solid #006b2c; background-color: #6bff8f; color: #007432; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #bdcaba; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface overflow-hidden">
+<!-- SideNavBar (The Anchor) -->
+<aside class="fixed left-0 top-0 h-screen w-[280px] bg-surface dark:bg-inverse-surface border-r border-outline-variant flex flex-col z-50">
+<div class="p-lg flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary">school</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary leading-none">VidyaTrack</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-70">Teacher Portal</p>
+</div>
+</div>
+<nav class="flex-1 mt-md px-base space-y-1 overflow-y-auto custom-scrollbar">
+<a class="flex items-center gap-3 w-full text-on-surface-variant hover:bg-surface-container-high px-4 py-3 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<!-- Active Tab: Students -->
+<a class="flex items-center gap-3 w-full border-l-4 border-primary bg-secondary-container text-on-secondary-container px-4 py-3 rounded-r-lg" href="#">
+<span class="material-symbols-outlined" data-icon="group" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-md text-label-md">Students</span>
+</a>
+<a class="flex items-center gap-3 w-full text-on-surface-variant hover:bg-surface-container-high px-4 py-3 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="edit_square">edit_square</span>
+<span class="font-label-md text-label-md">Marks</span>
+</a>
+<a class="flex items-center gap-3 w-full text-on-surface-variant hover:bg-surface-container-high px-4 py-3 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+<span class="font-label-md text-label-md">Results</span>
+</a>
+<a class="flex items-center gap-3 w-full text-on-surface-variant hover:bg-surface-container-high px-4 py-3 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+<div class="pt-xxl mt-auto">
+<a class="flex items-center gap-3 w-full text-on-surface-variant hover:bg-surface-container-high px-4 py-3 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+</nav>
+<div class="p-md border-t border-outline-variant">
+<div class="flex items-center gap-3 p-2 rounded-xl hover:bg-surface-container transition-colors cursor-pointer">
+<img class="w-10 h-10 rounded-full border-2 border-primary-fixed-dim object-cover" data-alt="Professional studio portrait of a friendly middle-aged school teacher with glasses, wearing a dark blazer over a light green shirt. The background is a blurred academic library setting with warm, soft lighting that emphasizes a trustworthy and approachable persona. The image style is clean, modern, and high-resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIXSFOYxaj-FqJBMCyZiaylaJhLSF6W9A5Rm3L8UMOIdELBfjZhtQIfp26FEHAaVQpblzhKwjHFBfs95MvE_p9wz9IdW-1B0RLhOWIJAn1NdAENihnT2SaFxikJDPdH24CmU4pqAcZ80aMsk02mhdwzTRUIgvVcD9xh0s0f62IJjoOo0V3qtZEiyBNcMyaVPfDBKF87dsYj7tjwl52nCSHTvZHbKcpltBiHR-YKrTZtkj7rqzh-srCFwqshABMmBGbWsNDW4Q_bVIu"/>
+<div class="flex-1">
+<p class="font-label-md text-label-md font-bold truncate">Dr. Arnab Kumar</p>
+<p class="text-[10px] uppercase tracking-wider text-on-surface-variant">Senior Faculty</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">unfold_more</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[280px] w-[calc(100%-280px)] h-screen flex flex-col relative">
+<!-- TopNavBar -->
+<header class="h-16 flex justify-between items-center px-lg bg-surface/80 backdrop-blur-xl border-b border-outline-variant z-40 sticky top-0">
+<div class="flex items-center gap-md flex-1">
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-body-sm text-body-sm" placeholder="Search students, roll numbers..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2.5 w-2 h-2 bg-error rounded-full ring-2 ring-surface"></span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Session: 2023-24</span>
+<span class="material-symbols-outlined text-primary">calendar_today</span>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<section class="flex-1 overflow-y-auto p-xl custom-scrollbar">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-lg mb-xl">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Student Directory</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage and monitor student profiles and academic statuses.</p>
+</div>
+<div class="flex items-center gap-md">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[20px]">ios_share</span>
+                        Export
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[20px]">publish</span>
+                        Excel Import
+                    </button>
+<button class="flex items-center gap-2 px-6 py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-container hover:text-on-primary-container shadow-md transition-all">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+                        Add Student
+                    </button>
+</div>
+</div>
+<!-- Advanced Filters -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md mb-lg p-md bg-surface-container-low rounded-xl border border-outline-variant">
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Class</label>
+<select class="bg-surface border border-outline-variant rounded-lg p-2 font-body-sm focus:ring-2 focus:ring-primary">
+<option>All Classes</option>
+<option>Class 10</option>
+<option>Class 11</option>
+<option>Class 12</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Section</label>
+<select class="bg-surface border border-outline-variant rounded-lg p-2 font-body-sm focus:ring-2 focus:ring-primary">
+<option>All Sections</option>
+<option>Section A</option>
+<option>Section B</option>
+<option>Section C</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Status</label>
+<select class="bg-surface border border-outline-variant rounded-lg p-2 font-body-sm focus:ring-2 focus:ring-primary">
+<option>Active</option>
+<option>On Leave</option>
+<option>Suspended</option>
+</select>
+</div>
+<div class="flex items-end">
+<button class="w-full flex items-center justify-center gap-2 py-2 text-primary font-label-md hover:bg-primary-container/10 rounded-lg transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+                        Clear All Filters
+                    </button>
+</div>
+</div>
+<!-- Student Data Table -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant table-shadow overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container text-on-surface-variant">
+<tr>
+<th class="px-lg py-4 font-label-md text-label-md border-b border-outline-variant">
+<div class="flex items-center gap-2">
+                                    Student Name
+                                    <span class="material-symbols-outlined text-[16px]">expand_more</span>
+</div>
+</th>
+<th class="px-lg py-4 font-label-md text-label-md border-b border-outline-variant">Class &amp; Sec</th>
+<th class="px-lg py-4 font-label-md text-label-md border-b border-outline-variant">Roll No.</th>
+<th class="px-lg py-4 font-label-md text-label-md border-b border-outline-variant">Last Assessment</th>
+<th class="px-lg py-4 font-label-md text-label-md border-b border-outline-variant">Status</th>
+<th class="px-lg py-4 font-label-md text-label-md border-b border-outline-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A close-up studio headshot of a smiling young male student with short dark hair, wearing a casual light green polo shirt. The lighting is bright and clean with a soft-focus classroom background. The aesthetic is professional, academic, and friendly, fitting a premium educational platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjEHBIw1fLAnx_8Zeap9VJ9LgFXSNbo0CIm4t-euIu9cuyUA7AhbJa7WOIMm6vt_pXdJPcfcOfEVaOvBFasFwRySJRgm9_BzW_RXBfXHOsml8NdXsBZzSmld6Drq5kjRafTAdZV2aCI8VukUJO5BO3gec3YH66TbmK4tF7V8H6IggEsS232pVTHD1ku0D6ARcy9c7FIPEyfymOgTEu5AlmPpRQ9SRBHtBwsiqJll1WmV0SDaaAq4MP2QQH0sXEeagOfgSx6m2yOtQe"/>
+<div>
+<p class="font-label-md text-label-md font-bold text-on-surface">Aryan Sharma</p>
+<p class="text-[12px] text-on-surface-variant">aryan.s@vidyatrack.edu</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-body-sm">Class 12 - A</td>
+<td class="px-lg py-md font-body-sm text-body-sm">#1201</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-2">
+<div class="w-24 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 85%"></div>
+</div>
+<span class="text-[12px] font-bold text-primary">85%</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-[12px] font-semibold">Active</span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-primary"><span class="material-symbols-outlined">visibility</span></button>
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-outline"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 hover:bg-error-container/20 rounded-lg text-error"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A portrait of a cheerful female student with glasses and dark hair tied back, wearing a white school shirt with a green collar. The image captures a bright, optimistic school environment with soft natural lighting from a window. High-end photography style with crisp details and a clean, educational atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLynQDQpNcfbFzBjDUYGZbO4YNMHzOTyGPkxsWvrH5jD2SWt17il4LwYWbQJxiPajIMEPLrGOiXrGFX97rprM8iS_kWGRTLILQDHO9FqDdgL38u4MTisfQ_015HDfX48YUlylUGqqdbV5JrUe6637R37Y5SketjHWwRwqDPeTALwc340_BT_FMg5dHg0mEolUe9IjGpO0sfE-OMiB57PQmui1l27SNNa8W1BEVzujbcGj9RBHBECdBv4NZD2ysFDYcLfWXTdzSYYG2"/>
+<div>
+<p class="font-label-md text-label-md font-bold text-on-surface">Priya Singh</p>
+<p class="text-[12px] text-on-surface-variant">priya.s@vidyatrack.edu</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-body-sm">Class 12 - B</td>
+<td class="px-lg py-md font-body-sm text-body-sm">#1202</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-2">
+<div class="w-24 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 92%"></div>
+</div>
+<span class="text-[12px] font-bold text-primary">92%</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-[12px] font-semibold">Active</span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-primary"><span class="material-symbols-outlined">visibility</span></button>
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-outline"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 hover:bg-error-container/20 rounded-lg text-error"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A professional student profile picture showing a focused young man with curly hair, wearing a sage green sweatshirt. The background is a minimalist studio setting with soft grey tones. The mood is modern and academic, utilizing a clean high-contrast look that fits a digital school dashboard perfectly." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyHncmRQZ8xkJH6IVZs6q1687MSITyZng_fIIFkNnPz-jDoOaYUarVXGIHWgIXj9g4aigst3ezg-4W1XcjeXj60CYnAh_Me4tAjSb0x1fefOs9X84O46FOtEc5ZPTNlicj5oj9wsTdayJhFL9VKn-6coKHSqX2kUJVhXip77trr9A7ur2vQdCgoWKFvCpb73Wxuo6AUmwbasVIlkLbJyAXpYRRvxxf6wD5S_HNl0towta2ibSkqHE4gAnfYxIWUscE2fDPKF07Z7Hb"/>
+<div>
+<p class="font-label-md text-label-md font-bold text-on-surface">Rohan Mehta</p>
+<p class="text-[12px] text-on-surface-variant">rohan.m@vidyatrack.edu</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-body-sm">Class 12 - A</td>
+<td class="px-lg py-md font-body-sm text-body-sm">#1203</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-2">
+<div class="w-24 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 78%"></div>
+</div>
+<span class="text-[12px] font-bold text-primary">78%</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed rounded-full text-[12px] font-semibold">On Leave</span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-primary"><span class="material-symbols-outlined">visibility</span></button>
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-outline"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 hover:bg-error-container/20 rounded-lg text-error"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A portrait of an energetic young female student with braided hair, wearing a smart grey blazer over a green shirt. The setting is a bright corridor of a modern school, with soft architectural lines and bright daylight. The style is high-end corporate photography, focusing on clarity, trust, and growth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1-yTZE05KfJhIcE6lGGRZvVdIitMWjO3wOCqR_qZnGdp-BMy-IMrXRuk7AJBbjCE1ozVjCzCQO_BRqh_K3-F54wwBiuFE9QaaDYKH_yLgHYCCOrKBFLqAQ1JPLXhsM4GJ9sbBXnqW9CSvbX8NHk0aEHS370PTOckkpaPZyI5hP4Pj3b0QVOoCoGr4WYPW149PJnrcVCOqx7wuRRsyKSogXGj1nhGi21hNXJXWaO_r8h2iFjOzntWRC8eHBFEBC5gnYLvbfqTmLhOt"/>
+<div>
+<p class="font-label-md text-label-md font-bold text-on-surface">Sneha Das</p>
+<p class="text-[12px] text-on-surface-variant">sneha.d@vidyatrack.edu</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-body-sm">Class 11 - C</td>
+<td class="px-lg py-md font-body-sm text-body-sm">#1145</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-2">
+<div class="w-24 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 64%"></div>
+</div>
+<span class="text-[12px] font-bold text-primary">64%</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-[12px] font-semibold">Active</span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-primary"><span class="material-symbols-outlined">visibility</span></button>
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-outline"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 hover:bg-error-container/20 rounded-lg text-error"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low transition-colors group border-b-0">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Close-up headshot of a young male student with a kind expression, wearing a navy blue collared shirt. Soft, warm indoor lighting creates a welcoming academic vibe. The background shows hint of a library with green plants, symbolizing a growth-oriented school environment. Modern, high-definition portrait photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWHqmdRvq0pP5kpyPtfm7fPNl0b6xZ-uGbSkCzgVkFclXrcjZDuvGrKSIF8C4nYYK5qNQc3BwTyA1lAzF8gmLjCtLYqSPoUD7BZy8qJYVsYqUbJBw3cPtSjNO11yuO5Zi_PzdEbqszkOTzkUONZOiqJxuhrcgMPyoeyz_pLNtONSW5E8sNa8elo5Kx_KPj7VjmdCRU6HGRovg3a3GI-1PxTo_t0Y6JXKGhz3RUIAUpMjvVhFrVSG6xwBXFINcMRU2fMAUMQPXDzsnW"/>
+<div>
+<p class="font-label-md text-label-md font-bold text-on-surface">Vikram Roy</p>
+<p class="text-[12px] text-on-surface-variant">vikram.r@vidyatrack.edu</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-body-sm">Class 10 - B</td>
+<td class="px-lg py-md font-body-sm text-body-sm">#1022</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-2">
+<div class="w-24 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 81%"></div>
+</div>
+<span class="text-[12px] font-bold text-primary">81%</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-[12px] font-semibold">Active</span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-primary"><span class="material-symbols-outlined">visibility</span></button>
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-outline"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 hover:bg-error-container/20 rounded-lg text-error"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Table Pagination -->
+<div class="px-lg py-4 bg-surface-container border-t border-outline-variant flex items-center justify-between">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Showing 1 to 5 of 480 students</p>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-lg hover:bg-surface-container-highest disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center bg-primary text-on-primary rounded-lg text-label-sm font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container-highest rounded-lg text-label-sm font-bold">2</button>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container-highest rounded-lg text-label-sm font-bold">3</button>
+<span class="text-on-surface-variant">...</span>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container-highest rounded-lg text-label-sm font-bold">96</button>
+<button class="p-2 rounded-lg hover:bg-surface-container-highest">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Contextual Insight (Bento-style snippet) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg mt-xl">
+<div class="lg:col-span-2 bg-primary-container text-on-primary-container p-lg rounded-2xl flex flex-col justify-between relative overflow-hidden group">
+<div class="z-10">
+<h3 class="font-headline-sm text-headline-sm mb-2">Class Performance Summary</h3>
+<p class="font-body-sm opacity-90 mb-lg max-w-md">Student performance has increased by 12% across all sections this term. Review the underperforming segment to allocate additional coaching.</p>
+<button class="bg-surface text-primary px-4 py-2 rounded-lg font-label-md shadow-sm hover:bg-primary-fixed transition-colors">Download Detailed Report</button>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-[160px] opacity-10 rotate-12 group-hover:rotate-0 transition-transform duration-700">trending_up</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-2xl flex flex-col items-center justify-center text-center">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-on-secondary-container text-[32px]">calendar_month</span>
+</div>
+<h4 class="font-label-md text-label-md font-bold mb-1">Upcoming PTM</h4>
+<p class="font-body-sm text-on-surface-variant mb-4">Scheduled for Saturday, Oct 14th</p>
+<button class="w-full py-2 border border-primary text-primary rounded-lg font-label-md hover:bg-primary/5 transition-all">Notify Parents</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Quick Search Interaction script -->
+<script>
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                document.querySelector('header input').focus();
+            }
+        });
+
+        // Add visual feedback to rows
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.transform = 'translateX(4px)';
+                row.style.transition = 'all 0.2s ease-in-out';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.transform = 'translateX(0px)';
+            });
+        });
+    </script>
+</body></html>

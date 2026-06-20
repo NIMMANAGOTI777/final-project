@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VidyaTrack - Teacher Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#2b322b",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#005320",
+                    "tertiary-fixed-dim": "#96d5a3",
+                    "on-secondary-fixed": "#002109",
+                    "surface": "#f4fcf0",
+                    "on-secondary-fixed-variant": "#005321",
+                    "error": "#ba1a1a",
+                    "tertiary-container": "#458156",
+                    "on-tertiary-fixed-variant": "#12512c",
+                    "inverse-primary": "#62df7d",
+                    "on-tertiary-container": "#f6fff4",
+                    "surface-container-highest": "#dde5d9",
+                    "surface-variant": "#dde5d9",
+                    "background": "#f4fcf0",
+                    "secondary-fixed": "#6bff8f",
+                    "primary-fixed-dim": "#62df7d",
+                    "surface-container-low": "#eff6ea",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#bdcaba",
+                    "secondary": "#006e2f",
+                    "surface-dim": "#d5dcd1",
+                    "on-surface": "#171d16",
+                    "on-primary-container": "#f7fff2",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#6bff8f",
+                    "surface-tint": "#006e2d",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#7ffc97",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#3e4a3d",
+                    "on-background": "#171d16",
+                    "tertiary-fixed": "#b1f2be",
+                    "on-secondary-container": "#007432",
+                    "on-secondary": "#ffffff",
+                    "outline": "#6e7b6c",
+                    "on-tertiary-fixed": "#00210d",
+                    "surface-container-high": "#e3eadf",
+                    "surface-container": "#e9f0e5",
+                    "on-primary-fixed": "#002109",
+                    "primary-container": "#00873a",
+                    "secondary-fixed-dim": "#4ae176",
+                    "tertiary": "#2b673f",
+                    "primary": "#006b2c",
+                    "surface-bright": "#f4fcf0",
+                    "inverse-on-surface": "#ecf3e7",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "lg": "24px",
+                    "base": "8px",
+                    "xxl": "48px",
+                    "xl": "32px",
+                    "xs": "4px",
+                    "gutter": "24px",
+                    "sm": "8px",
+                    "container-padding": "32px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "label-sm": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .input-transition {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .gradient-overlay {
+            background: linear-gradient(135deg, rgba(0, 107, 44, 0.85) 0%, rgba(43, 103, 63, 0.7) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<main class="flex min-h-screen overflow-hidden">
+<!-- Left Side: Professional Illustration & Brand Presence -->
+<section class="hidden lg:flex lg:w-1/2 relative items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center scale-110" data-alt="A cinematic wide shot of a modern, bright university library with large windows. Educators are seen collaborating in the background with digital tablets. The lighting is soft and professional, emphasizing a sophisticated academic atmosphere. The scene is filtered through a premium green architectural tint, maintaining high clarity and deep contrast." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCK1Kxbw2L1SoNBBYPVwVmQijLXS3gvIVTDE3zUdAcsGkYF5p2Z4tKtlFC_wuFFMDY0CWulB9wkxkOJ2i5P46MqI_CfQwDyP1YX80p0atwRrM2Z1xpxBdNgH1-U2Pg92BVoIN3R_susOnViaeKwE7oZRHkHb-0WBgQGG1KtVbTYZ5323iS21RnTfBbgPqoKpwUf6cVjWHvHKh56gZ77RXJKmHR_BeOjSXMbfhTo1vxCQUZ8obkVfcyMitEK6w_q6L8mJjTlybTzwuey')">
+</div>
+</div>
+<div class="absolute inset-0 gradient-overlay z-10"></div>
+<div class="relative z-20 p-xl text-on-primary max-w-xl">
+<div class="mb-lg">
+<span class="material-symbols-outlined text-[64px] text-primary-fixed">school</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg mb-md leading-tight">
+                    Empowering Educators to Shape the Future.
+                </h1>
+<p class="font-body-lg text-body-lg text-primary-fixed opacity-90 mb-xl">
+                    Welcome back to VidyaTrack. Manage your classroom, track student progress, and deliver excellence with our integrated teacher portal.
+                </p>
+<div class="grid grid-cols-2 gap-md">
+<div class="glass-card p-md rounded-xl flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<span class="font-label-md text-on-surface">Data Driven</span>
+</div>
+<div class="glass-card p-md rounded-xl flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">security</span>
+<span class="font-label-md text-on-surface">Secure Access</span>
+</div>
+</div>
+</div>
+<!-- Animated decorative elements -->
+<div class="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-primary-container/20 rounded-full blur-[120px]"></div>
+<div class="absolute top-[-5%] left-[-5%] w-64 h-64 bg-secondary-container/20 rounded-full blur-[80px]"></div>
+</section>
+<!-- Right Side: Login Form -->
+<section class="w-full lg:w-1/2 flex flex-col items-center justify-center bg-surface-container-lowest p-container-padding">
+<div class="w-full max-w-[440px]">
+<!-- Logo & Header -->
+<div class="flex flex-col items-center text-center mb-xl">
+<div class="flex items-center gap-2 mb-md">
+<span class="material-symbols-outlined text-primary text-[40px]" style="font-variation-settings: 'FILL' 1;">
+                            assignment_turned_in
+                        </span>
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tight">VidyaTrack</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Teacher Portal</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Please enter your credentials to access your dashboard.</p>
+</div>
+<!-- Form -->
+<form class="space-y-lg" id="loginForm">
+<div class="space-y-sm">
+<label class="block font-label-sm text-label-sm text-on-surface-variant px-xs" for="teacherId">
+                            Teacher ID or Email Address
+                        </label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[20px]">
+                                person
+                            </span>
+<input class="w-full pl-12 pr-4 py-4 rounded-xl border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none input-transition font-body-md" id="teacherId" name="teacherId" placeholder="e.g. VT-2024-001" required="" type="text"/>
+</div>
+</div>
+<div class="space-y-sm">
+<div class="flex justify-between items-center px-xs">
+<label class="block font-label-sm text-label-sm text-on-surface-variant" for="password">
+                                Password
+                            </label>
+<a class="text-primary font-label-sm text-label-sm hover:underline" href="#">Forgot Password?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[20px]">
+                                lock
+                            </span>
+<input class="w-full pl-12 pr-12 py-4 rounded-xl border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none input-transition font-body-md" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined text-[20px]" id="visibilityIcon">visibility</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-2 px-xs">
+<input class="w-4 h-4 rounded text-primary focus:ring-primary border-outline-variant" id="remember" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-on-surface-variant" for="remember">Keep me logged in for 30 days</label>
+</div>
+<button class="w-full bg-primary text-on-primary font-headline-sm text-headline-sm py-4 rounded-xl shadow-lg hover:bg-primary-container hover:text-on-primary-container active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2" type="submit">
+<span>Login to Dashboard</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</form>
+<!-- Support Footer -->
+<div class="mt-xxl pt-lg border-t border-outline-variant text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">
+                        Having trouble logging in?
+                    </p>
+<div class="flex justify-center gap-xxl">
+<a class="flex items-center gap-2 text-on-surface font-label-md text-label-md hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+                            Contact Support
+                        </a>
+<a class="flex items-center gap-2 text-on-surface font-label-md text-label-md hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">help</span>
+                            Help Center
+                        </a>
+</div>
+</div>
+<!-- Footer Legal -->
+<div class="mt-xl text-center">
+<p class="text-[10px] text-outline uppercase tracking-widest font-bold">
+                        Powered by VidyaTrack Enterprise Solutions • Secure SSL Encryption
+                    </p>
+</div>
+</div>
+</section>
+</main>
+<script>
+        function togglePassword() {
+            const pwdInput = document.getElementById('password');
+            const icon = document.getElementById('visibilityIcon');
+            if (pwdInput.type === 'password') {
+                pwdInput.type = 'text';
+                icon.innerText = 'visibility_off';
+            } else {
+                pwdInput.type = 'password';
+                icon.innerText = 'visibility';
+            }
+        }
+
+        // Micro-interaction for form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<span class="animate-spin material-symbols-outlined">sync</span> <span>Authenticating...</span>';
+            btn.disabled = true;
+            
+            // Artificial delay to simulate secure auth
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> <span>Verified</span>';
+                btn.classList.replace('bg-primary', 'bg-tertiary-container');
+                setTimeout(() => {
+                    alert('Login successful! Redirecting to VidyaTrack Teacher Dashboard...');
+                    btn.innerHTML = originalContent;
+                    btn.disabled = false;
+                    btn.classList.replace('bg-tertiary-container', 'bg-primary');
+                }, 1000);
+            }, 1500);
+        });
+
+        // Add subtle floating effect to cards
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.glass-card');
+            const x = (e.clientX / window.innerWidth - 0.5) * 10;
+            const y = (e.clientY / window.innerHeight - 0.5) * 10;
+            
+            cards.forEach(card => {
+                card.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+    </script>
+</body></html>
